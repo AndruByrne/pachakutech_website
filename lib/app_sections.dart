@@ -12,7 +12,7 @@ import 'about_us_page.dart';
 enum AppSection {
   presence(
     id: 'presence',
-    title: 'Situated Presence Runtime',
+    title: 'Situated Agentic Presence',
     imageAsset: 'assets/bambu.jpg',
     bloggingCollection: '',
     linktreeCollection: '',

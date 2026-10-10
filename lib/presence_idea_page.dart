@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pachakutech_website/app_sections.dart';
 import 'package:pachakutech_website/base_detail_page.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:video_player/video_player.dart';
 
 class PresenceIdeaPage extends BaseDetailPage {
   PresenceIdeaPage({
@@ -17,9 +18,20 @@ class PresenceIdeaPage extends BaseDetailPage {
 }
 
 class _ExtranetIdeaPageState extends BaseDetailPageState<PresenceIdeaPage> {
+  late VideoPlayerController _controller;
+
   @override
   void initState() {
     super.initState();
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse('https://www.pachakutech.com/videos/situated-avatar.mp4'),
+    )..initialize().then((_) {
+        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
+        setState(() {
+          _controller.setLooping(true);
+          _controller.play();
+        });
+      });
   }
 
   @override
@@ -71,7 +83,17 @@ Language remains a useful contract to the outside world; it is a poor substitute
                       ),
                     ),
                     const SizedBox(height: 32),
-
+                    Center(child: Text('Version 0.3.0 adapting to the situation:')),
+                    const SizedBox(height: 32),
+                    Center(
+                      child: _controller.value.isInitialized
+                          ? AspectRatio(
+                              aspectRatio: _controller.value.aspectRatio,
+                              child: VideoPlayer(_controller),
+                            )
+                          : Container(),
+                    ),
+                    const SizedBox(height: 32),
                     // MCP Repository Redirect Action Link
                     Center(
                       child: OutlinedButton.icon(
@@ -84,7 +106,7 @@ Language remains a useful contract to the outside world; it is a poor substitute
                           }
                         },
                         icon: const Icon(Icons.code_rounded),
-                        label: const Text('View Presence MCP on GitHub'),
+                        label: const Text('GitHub for the agentic presence MCP'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 24, vertical: 16),
